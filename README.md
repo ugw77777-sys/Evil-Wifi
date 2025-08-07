@@ -1,56 +1,106 @@
-# PhiSiFi
-<p align="center">
-<a href="https://github.com/p3tr0s/PhiSiFi/"><img title="Tool" src="https://img.shields.io/badge/Tool-PhiSiFi-green"></a>
-<img title="Version" src="https://img.shields.io/badge/Version-1.0-green">
-<img title="Support" src="https://img.shields.io/badge/Support-No-red">
-</p>
+<h1 align="center">🔥 PhiSiFi - New UI</h1>
 
-## A franken baby of [M1z23R/ESP8266-EvilTwin](https://github.com/M1z23R/ESP8266-EvilTwin) and [adamff1/ESP8266-Captive-Portal](https://github.com/adamff1/ESP8266-Captive-Portal).
+<div align="center">
+  <img src="./assets/readme.jpg" alt="PhiSiFi UI Preview">
+</div>
 
-<img src="https://user-images.githubusercontent.com/32341044/202444452-3e7c9ab0-1643-4996-8319-18b8c25544fa.jpg"></img><br>
+**PhiSiFi** is an advanced WiFi hacking tool built using **ESP8266**.  
+It performs **Deauthentication** + **Evil Twin AP** attacks — together or individually.
 
-It uses an ESP8266 to attack a WiFi network using Deauther && || Evil-Twin AP method.
+> **⚠️ For educational use only!**  
+> Use it on **your own** devices & networks. Know your country's laws before proceeding.
 
-## FEATURES :
-* Deauthentication of a target WiFi access point
-* Evil-Twin AP to capture passwords with password verification against the og access point
-* It can do both attacks at the same time, no toggling of the deauther is required. 
+## 🚀 Features
 
-## DISCLAIMER
-The source code given in this public repo is for educational use only and should only be used against your own networks and devices!<br>
-Please check the legal regulations in your country before using it.
+- 🔥 Deauthentication of any WiFi Access Point
+- 🎭 Evil Twin AP to clone target and capture passwords
+- 🔄 Both attacks work **simultaneously**, no toggling required
+- 📱 Mobile-friendly UI for easy control
 
-## Install using Arduino IDE
-1. Install Arduino IDE
-2. In Arduino go to `File` -> `Preferences` add this URL to `Additional Boards Manager URLs` ->
-   `https://raw.githubusercontent.com/SpacehuhnTech/arduino/main/package_spacehuhn_index.json`  
-3. In Arduino go to `Tools` -> `Board` -> `Boards Manager` search for and install the `deauther` package  
-4. Download and open [PhiSiFi](https://github.com/p3tr0s/PhiSiFi/blob/main/ESP8266_PhiSiFi.ino) with Arduino IDE
-6. Select an `ESP8266 Deauther` board in Arduino under `tools` -> `board`
-7. Connect your device and select the serial port in Arduino under `tools` -> `port`
-8. Click Upload button
+## 🧠 How it works (Simple Guide)
 
-# How to use:
-- Connect to the AP named `WiPhi_34732` with password `d347h320` from your phone/PC.
-- Select the target AP you want to attack (list of available APs refreshes every 30secs - page reload is required).
-- Click the Start Deauthing button to start kicking devices off the selected network.
-- Click the Start Evil-Twin button and optionally reconnect to the newly created AP named same as your target (will be open).
-- You can stop any of the attacks by visiting `192.168.4.1/admin` while conected to Evil-Twin AP or by resetting the ESP8266.
-- Once a correct password is found, AP will be restarted with default ssid `WiPhi_34732` / `d347h320` and at the bottom of a table you should be able to see something like "Successfully got password for - `TARGET_SSID` - `PASSWORD`
-   - If you power down / hard reset the gathered info will be lost
- 
-# It doesn't work for me:
-- For starters, I don't really care - it's something I did for fun and a POC that worked on my test surface and I do not provide any support for.
-- Follow SpaceHuhn and read his blog https://blog.spacehuhn.com/deauth-attack-not-working to learn about the attack.
-- If you can offer some input on what you think is wrong feel free to let me know and I will try, at some point, to fix it.
+1. Connect to `PhiSiFi_OnFire` WiFi  
+   Password: `244466666x`
+2. Pick a target network from the list (auto-refresh every 30s)
+3. Click `Start Deauthing` to disconnect its users
+4. Click `Start Evil-Twin` to spawn a fake AP
+5. Connect to the fake AP and wait for password capture
+6. Once a correct password is entered, you'll see:
 
-## Credits:
-* https://github.com/SpacehuhnTech/esp8266_deauther
-* https://github.com/M1z23R/ESP8266-EvilTwin
-* https://github.com/adamff1/ESP8266-Captive-Portal
+```
+✅ Mission Successful
+SSID : wifi-name
+PASSWORD : wifi-password
+```
 
-## License 
-This software is licensed under the [MIT License](https://opensource.org/licenses/MIT).
+> Access panel anytime at: `192.168.4.1/admin`
 
-## Donation / Support / Appreciation
-<a href="https://www.buymeacoffee.com/p3tr0s"><img src="https://static.vecteezy.com/system/resources/previews/025/222/157/original/shawarma-sandwich-isolated-on-transparent-background-png.png"></a>
+## 🛠 Install PhiSiFi (via Arduino IDE)
+
+### 1. Install Arduino IDE
+
+👉 [Download here](https://www.arduino.cc/en/software)
+
+### 2. Add Deauther Board URL
+
+Go to: `File → Preferences` → Paste below into **Additional Board URLs**:
+
+```
+https://raw.githubusercontent.com/SpacehuhnTech/arduino/main/package_spacehuhn_index.json
+```
+
+### 3. Install Board
+
+- `Tools → Board → Boards Manager`
+- Search: **deauther** → Click **Install**
+
+### 4. Open Code
+
+👉 [ESP8266_PhiSiFi.ino](./ESP8266_PhiSiFi.ino)
+
+### 5. Select Board & Port
+
+- Board: `ESP8266 Deauther`
+- Port: your ESP8266 device
+
+### 6. Upload
+
+✅ Click **Upload**
+
+## 🛠 Install PhiSiFi (via NodeMCU Flasher)
+
+### 🔹 Step 1: Download Bin File  
+👉 [Download PhiSiFi Firmware (.bin)](https://github.com/SudipMHX/PhiSiFi-new-ui/releases)
+
+### 🔹 Step 2: Download NodeMCU Flasher  
+👉 [NodeMCU Flasher (Windows)](https://github.com/nodemcu/nodemcu-flasher)
+
+### 🔹 Step 3: Flash the Bin File  
+1. Connect your ESP8266 to PC  
+2. Open NodeMCU Flasher  
+3. Go to **Config** tab → select the downloaded `.bin` file  
+4. Go to **Advanced** tab and set:
+   - Baud rate: `115200`
+   - Flash size: `4MB` or `1MB` (depends on your ESP8266)
+5. Click **Flash**
+
+> ⚡ Done! Now connect to `PhiSiFi_OnFire` WiFi to get started.
+
+## 🧪 Troubleshooting
+
+- ❌ _Doesn’t work?_ I made this for fun. Test before using.
+- 📖 Read: [Deauth not working?](https://blog.spacehuhn.com/deauth-attack-not-working)
+- 💬 Have ideas or fixes? Let me know via issues.
+
+## 🙌 Credits
+
+- [Spacehuhn ESP8266 Deauther](https://github.com/SpacehuhnTech/esp8266_deauther)
+- [M1z23R Evil Twin](https://github.com/M1z23R/ESP8266-EvilTwin)
+- [adamff1 Captive Portal](https://github.com/adamff1/ESP8266-Captive-Portal)
+- [p3tr0s PhiSiFi](https://github.com/p3tr0s/PhiSiFi)
+
+## 📄 License
+
+Licensed under the [MIT License](https://opensource.org/licenses/MIT)
+
+> Scripts may follow their individual project’s license.
